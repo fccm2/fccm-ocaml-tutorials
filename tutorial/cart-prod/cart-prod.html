@@ -1,0 +1,50 @@
+<html>
+<head>
+<title>cartesian-product iterators for 2 lists for ocaml</title>
+<!--
+Mapping functions on 2 input lists, based on cartesian-product comparision of their elements.
+-->
+</head>
+<body>
+
+<h1>cart-prod</h1>
+
+<p>Mapping, and eventually filtering and folding, 2 input lists based on the
+comparision of their elements as a cartesian-product, and while preserving
+their original structure.</p>
+
+<p>So the function:</p>
+
+<pre>
+val cart_prod_map :
+  ('a -&gt; 'b -&gt; 'a * 'b) -&gt; 'a list -&gt; 'b list -&gt; 'a list * 'b list
+</pre>
+
+<p>Used like this:</p>
+
+<pre>
+let chars = ['A'; 'B'; 'C']
+let nums = [1; 2; 3; 4]
+
+let cs, ns =
+  cart_prod_map (fun c n -&gt;
+    if (c, n) = ('A', 3)
+    then ('a', 30)
+    else (c, n)
+  ) chars nums
+</pre>
+
+<p>will return:</p>
+
+<pre>
+val cs : char list = ['a'; 'B'; 'C']
+val ns : int list = [1; 2; 30; 4]
+</pre>
+
+<ul>
+<li><a href="./cart_prod.ml">cart_prod.ml</a></li>
+<li><a href="./cart_prod.mli">cart_prod.mli</a></li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IntAGeom_linear-tut</title>
+<meta name="keywords" content="linear bezier curves-2d" />
+<meta name="description" content="How to use linear Bezier Curves with 2d, and with integer calculation." />
+<meta name="auhtor" content="Florent Monnier, 2025" />
+<meta name="license" content="fdl, cc-by-sa_2.5 OR Later, spdx:Any" />
+</head>
+<body>
+<p>Extracting, "Curves2d.Bezier.Linear.pnt", from: "ocaml-ageom.git".</p>
+<p>Files:</p>
+<ul>
+<li><a href="IntAGeom_linear.mli">IntAGeom_linear.mli</a></li>
+<li><a href="IntAGeom_linear.ml" >IntAGeom_linear.ml</a></li>
+</ul>
+<p>Testing. In the top-level:</p>
+<pre>
+$ ocamlc -i IntAGeom_linear.ml &gt; IntAGeom_linear.mli
+$ ocamlc -c IntAGeom_linear.mli
+$ ocamlc -c IntAGeom_linear.ml
+$ \ocaml -I . IntAGeom_linear.cmo
+OCaml version 4.14.1
+
+# open IntAGeom_linear ;;
+
+# Curves2d.Bezier.Linear.pnt ;;
+- : (int * int) * (int * int) -&gt; int -&gt; int * int = <fun>
+
+# Curves2d.Bezier.Linear.pnt ((0, 0), (100, 20)) ;;
+- : int -&gt; int * int = &lt;fun&gt;
+
+# IntAGeom_linear.interval ;;
+- : int * int = (0, 1000)
+
+# Curves2d.Bezier.Linear.pnt ((0, 0), (100, 20)) 120 ;;
+- : int * int = (12, 2)
+
+# Curves2d.Bezier.Linear.pnt ((0, 0), (100, 20)) 900 ;;
+- : int * int = (90, 18)
+</pre>
+</body>
+</html>

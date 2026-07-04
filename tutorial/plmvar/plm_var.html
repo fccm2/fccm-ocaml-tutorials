@@ -1,0 +1,49 @@
+<html>
+<head>
+<title>Polymorphic Variant Mapping</title>
+<meta name="keywords" content="polymorphic-variant-mapping, ocaml" />
+<meta name="description" content="How to map a polymorphic-variant, from ocaml, to the .c programming language." />
+<meta name="auhtor" content="Florent Monnier, 2025" />
+<meta name="license" content="Doc:fdl or cc-by-sa_2.5 OR Later; code:spdx=any" />
+<style>pre{border:1px solid #000;margin-right:20%;padding-left:1px;}code{border:1px solid #000;}
+</style>
+</head>
+<body>
+<h1>Polymorphic Variant Mapping - OCaml</h1>
+<h2>How to map a polymorphic-variant, from ocaml, to the .c programming language,</h2>
+<p>code-start:</p>
+<pre>#include &lt;stdio.h&gt;
+
+int
+main(int argc, char **argv)
+{
+  if (argc &gt; 1) {
+    printf("# %s\n", argv[1]);
+  }
+  return 0;
+}</pre>
+<p>compile:</p>
+<pre>$ gcc -o plm_var.exe plm_var.1.c</pre>
+<p>run:</p>
+<pre>$ ./plm_var.exe abcdef
+# abcdef</pre>
+<p>calling the function <code>caml_hash_variant()</code>:</p>
+<pre>#include &lt;caml/mlvalues.h&gt;
+#include &lt;stdio.h&gt;
+
+int
+main(int argc, char **argv)
+{
+  if (argc &gt; 1) {
+    printf("#define MLVAR_plm_var (%d)\n", caml_hash_variant(argv[1]));
+  }
+  return 0;
+}
+</pre>
+<p>compile, test, and run:</p>
+<pre>$ ocamlopt -o plm_var.exe plm_var.2.c
+$ ./plm_var.exe plm_var
+#define MLVAR_plm_var (-1014851917)
+</pre>
+</body>
+</html>
